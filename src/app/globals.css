@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Strict Brand Hex Tokens */
+  --color-bg: #050505;
+  --color-yellow: #F9D447;
+  --color-yellow-hover: #E5C038;
+  --color-yellow-light: rgba(249, 212, 71, 0.12);
+  --color-white: #FFFFFF;
+  --color-offwhite: #F5F5F5;
+  --color-card: #222222;
+  --color-card-hover: #2A2A2A;
+  --color-dark: #171717;
+  --color-border: #3A3A3A;
+  --color-border-light: #4A4A4A;
+  --color-muted: #A6A6A6;
+  --color-muted-dark: #666666;
+
+  /* Typography Variables - Fallbacks when next/font is active */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Base resets & dark theme defaults */
+html {
+  background-color: var(--color-bg);
+  color: var(--color-offwhite);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-offwhite);
+  min-height: 100vh;
+  overflow-x: hidden;
+  selection-background-color: var(--color-yellow);
+  selection-color: var(--color-bg);
+}
+
+::selection {
+  background-color: var(--color-yellow);
+  color: var(--color-bg);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0D0D0D;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3A3A3A;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-yellow);
+}
+
+/* Utility classes for Brand Glow & Cards */
+@layer utilities {
+  .bg-noise {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+  
+  .glow-yellow {
+    box-shadow: 0 0 30px -4px rgba(249, 212, 71, 0.35);
+  }
+
+  .text-glow-yellow {
+    text-shadow: 0 0 20px rgba(249, 212, 71, 0.4);
+  }
+
+  .border-glow-yellow {
+    border-color: #F9D447;
+    box-shadow: 0 0 16px -2px rgba(249, 212, 71, 0.3);
+  }
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
