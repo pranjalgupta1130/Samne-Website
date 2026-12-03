@@ -9,3 +9,4 @@ export * from './Divider';
 export * from './CampaignCard';
 export * from './ArticleCard';
 export * from './SamneLogo';
+export * from './Breadcrumbs';

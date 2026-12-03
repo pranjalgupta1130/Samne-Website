@@ -4,6 +4,7 @@ import type { FAQItem } from '@/data/faqs';
 import type { Insight } from '@/data/insights';
 
 const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://samne.in').replace(/\/$/, '');
+const DEFAULT_OG_IMAGE = `${BASE_URL}/images/stuck-in-traffic-cabin.jpg`;
 
 /**
  * Safely serialize JSON-LD without allowing unescaped `<` tags inside `<script>`.
@@ -17,13 +18,22 @@ export function buildPageMetadata({
   description,
   path,
   absoluteTitle = false,
+  image,
 }: {
   title: string;
   description: string;
   path: string;
   absoluteTitle?: boolean;
+  image?: string;
 }): Metadata {
-  const canonicalUrl = `${BASE_URL}${path === '/' ? '' : path}` || BASE_URL;
+  const normalizedPath = path === '/' ? '' : path.replace(/\/$/, '');
+  const canonicalUrl = `${BASE_URL}${normalizedPath}` || BASE_URL;
+  const ogImage = image
+    ? image.startsWith('http')
+      ? image
+      : `${BASE_URL}${image}`
+    : DEFAULT_OG_IMAGE;
+
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
@@ -37,11 +47,20 @@ export function buildPageMetadata({
       title,
       description,
       siteName: SITE_CONFIG.name,
+      images: [
+        {
+          url: ogImage,
+          width: 867,
+          height: 611,
+          alt: `${SITE_CONFIG.name} inside-cabin illuminated auto-rickshaw frame in Mumbai`,
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [ogImage],
     },
   };
 }
@@ -66,7 +85,7 @@ export function getOrganizationJsonLd() {
       addressRegion: 'Maharashtra',
       addressCountry: 'IN',
     },
-    areaServed: 'Mumbai Western Suburbs, Mumbai, Maharashtra, India',
+    areaServed: 'Mumbai Western Suburbs (Bandra, Khar, Santacruz, Andheri), Mumbai, Maharashtra, India',
     contactPoint: {
       '@type': 'ContactPoint',
       email: SITE_CONFIG.contactEmail,
@@ -112,6 +131,19 @@ export function getArticleJsonLd(article: Insight) {
       '@type': 'WebPage',
       '@id': `${BASE_URL}/insights/${article.slug}`,
     },
+  };
+}
+
+export function getBreadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.path === '/' ? BASE_URL : `${BASE_URL}${item.path}`,
+    })),
   };
 }
 

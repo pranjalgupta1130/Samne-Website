@@ -3,8 +3,10 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, MapPin, ShieldCheck, Users } from 'lucide-react';
+import Link from 'next/link';
 import { CAMPAIGNS } from '@/data/campaigns';
-import { Badge, Button, Card } from '@/components/ui';
+import { INSIGHTS } from '@/data/insights';
+import { Badge, Breadcrumbs, Button, Card } from '@/components/ui';
 
 import { buildPageMetadata } from '@/lib/seo';
 
@@ -35,14 +37,24 @@ export default function CampaignDetailPage({ params }: { params: { slug: string 
   }
 
   const contactUrl = `/contact?corridors=${encodeURIComponent(campaign.corridorTag)}&campaign=${encodeURIComponent(campaign.slug)}`;
+  const relatedInsights = INSIGHTS.slice(0, 2);
 
   return (
     <div className="bg-samne-bg text-samne-offwhite py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-12">
-      {/* Breadcrumb Back */}
-      <div>
-        <Button href="/campaigns" variant="ghost" size="md" iconLeft={<ArrowLeft className="w-4 h-4" />}>
-          Back to All Campaigns
-        </Button>
+      {/* Breadcrumbs & Back Link */}
+      <div className="flex flex-col gap-3">
+        <Breadcrumbs
+          items={[
+            { name: 'Home', path: '/' },
+            { name: 'Campaigns', path: '/campaigns' },
+            { name: campaign.title, path: `/campaigns/${campaign.slug}` },
+          ]}
+        />
+        <div>
+          <Button href="/campaigns" variant="ghost" size="md" iconLeft={<ArrowLeft className="w-4 h-4" />}>
+            Back to All Campaigns
+          </Button>
+        </div>
       </div>
 
       {/* Header */}
@@ -151,6 +163,42 @@ export default function CampaignDetailPage({ params }: { params: { slug: string 
             </li>
           ))}
         </ul>
+      </Card>
+
+      {/* Related Insights & Format Links */}
+      <Card variant="dark" className="p-6 sm:p-8 space-y-5">
+        <div className="space-y-1">
+          <h2 className="text-heading-h3 font-bold text-samne-white">Explore Format & Related Field Notes</h2>
+          <p className="text-body-xs text-samne-muted">
+            Learn how Samne pairs inside-cabin illuminated hardware with QR code transit advertising tracking across Mumbai Western Suburbs.
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-3">
+          <Button href="/format" variant="outline" size="md">
+            Inside-Cabin Format Specs
+          </Button>
+          <Button href="/brands" variant="outline" size="md">
+            Brand Pilot Packages
+          </Button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3 border-t border-samne-border/60">
+          {relatedInsights.map((insight) => (
+            <Link
+              key={insight.slug}
+              href={`/insights/${insight.slug}`}
+              className="rounded-xl border border-samne-border bg-samne-card p-4 hover:border-samne-yellow/70 transition-colors space-y-1.5"
+            >
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-samne-yellow">
+                {insight.category}
+              </span>
+              <h3 className="text-body-sm font-bold text-samne-white leading-snug">
+                {insight.title}
+              </h3>
+            </Link>
+          ))}
+        </div>
       </Card>
 
       {/* Bottom CTA */}

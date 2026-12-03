@@ -58,9 +58,7 @@ export function HeroSection() {
             variants={shouldReduceMotion ? undefined : staggerItem}
             className="mx-auto max-w-2xl text-body-lg text-samne-muted leading-relaxed sm:text-xl"
           >
-            Samne turns Mumbai’s daily auto-rickshaw commutes into an unmissable, passenger-facing medium. Launch hyperlocal campaigns with eye-level illuminated frames, geotagged installation proof, and QR scan tracking, starting from{' '}
-            <span className="font-semibold text-samne-offwhite">{SITE_CONFIG.pilotHighlight.price}</span> across{' '}
-            <span className="font-semibold text-samne-offwhite">25–50 autos</span>.
+            Samne delivers in-cabin auto rickshaw advertising in Mumbai with illuminated auto ads across Mumbai&apos;s Western Suburbs (Bandra, Khar, Santacruz, and Andheri), backed by 18 to 24 minute ride dwell times, geotagged installation proof, and QR scan tracking.
           </motion.p>
 
           {/* Primary & Secondary CTAs */}

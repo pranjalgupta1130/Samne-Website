@@ -3,10 +3,11 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Calendar } from 'lucide-react';
+import Link from 'next/link';
 import { INSIGHTS } from '@/data/insights';
-import { getInsightBySlug } from '@/lib/insights-store';
+import { getAllInsights, getInsightBySlug } from '@/lib/insights-store';
 import { buildPageMetadata, getArticleJsonLd, serializeJsonLd } from '@/lib/seo';
-import { Badge, Button, Card } from '@/components/ui';
+import { Badge, Breadcrumbs, Button, Card } from '@/components/ui';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,6 +37,9 @@ export default async function InsightDetailPage({ params }: { params: { slug: st
     notFound();
   }
 
+  const allInsights = await getAllInsights();
+  const relatedInsights = allInsights.filter((item) => item.slug !== article.slug).slice(0, 2);
+
   return (
     <article className="bg-samne-bg text-samne-offwhite py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-10">
       <script
@@ -44,11 +48,20 @@ export default async function InsightDetailPage({ params }: { params: { slug: st
           __html: serializeJsonLd(getArticleJsonLd(article)),
         }}
       />
-      {/* Back Link */}
-      <div>
-        <Button href="/insights" variant="ghost" size="md" iconLeft={<ArrowLeft className="w-4 h-4" />}>
-          Back to All Insights
-        </Button>
+      {/* Breadcrumbs & Back Link */}
+      <div className="flex flex-col gap-3">
+        <Breadcrumbs
+          items={[
+            { name: 'Home', path: '/' },
+            { name: 'Insights', path: '/insights' },
+            { name: article.title, path: `/insights/${article.slug}` },
+          ]}
+        />
+        <div>
+          <Button href="/insights" variant="ghost" size="md" iconLeft={<ArrowLeft className="w-4 h-4" />}>
+            Back to All Insights
+          </Button>
+        </div>
       </div>
 
       {/* Article Header */}
@@ -75,12 +88,26 @@ export default async function InsightDetailPage({ params }: { params: { slug: st
           {article.excerpt}
         </p>
 
-        {/* Author Row */}
-        <div className="pt-4 border-t border-samne-border/70">
-          <p className="text-body-sm font-bold text-samne-white">{article.author.name}</p>
-          <p className="text-body-xs text-samne-muted">{article.author.role}</p>
+        {/* Author Bio */}
+        <div className="pt-4 border-t border-samne-border/70 space-y-1">
+          <p className="text-body-sm font-bold text-samne-white">
+            {article.author.name} <span className="font-normal text-samne-muted">({article.author.role})</span>
+          </p>
+          <p className="text-body-xs text-samne-muted">
+            Field research and campaign attribution notes from Samne&apos;s Mumbai Western Suburbs transit network (Bandra, Khar, Santacruz, and Andheri).
+          </p>
         </div>
       </div>
+
+      {/* Direct Answer Summary */}
+      <Card variant="dark" className="p-5 sm:p-6 border-samne-border/80 bg-samne-dark/70 space-y-1.5">
+        <h2 className="text-body-xs font-bold uppercase tracking-wider text-samne-yellow">
+          Quick Summary
+        </h2>
+        <p className="text-body-sm text-samne-offwhite leading-relaxed">
+          {article.excerpt} {article.content[0] || ''}
+        </p>
+      </Card>
 
       {/* Cover Image */}
       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-samne-border bg-samne-bg">
@@ -149,7 +176,29 @@ export default async function InsightDetailPage({ params }: { params: { slug: st
           <Button href="/brands" variant="outline" size="md">
             For Brand Advertisers
           </Button>
+          <Button href="/contact" variant="outline" size="md">
+            Book a Pilot
+          </Button>
         </div>
+
+        {relatedInsights.length > 0 && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-samne-border/60">
+            {relatedInsights.map((rel) => (
+              <Link
+                key={rel.slug}
+                href={`/insights/${rel.slug}`}
+                className="rounded-xl border border-samne-border bg-samne-card p-4 hover:border-samne-yellow/70 transition-colors space-y-1.5"
+              >
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-samne-yellow">
+                  {rel.category}
+                </span>
+                <h3 className="text-body-sm font-bold text-samne-white leading-snug">
+                  {rel.title}
+                </h3>
+              </Link>
+            ))}
+          </div>
+        )}
       </Card>
 
       {/* Direct Pilot CTA */}

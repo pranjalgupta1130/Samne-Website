@@ -39,9 +39,9 @@ export function Footer() {
 
           {/* Column 2: Product & Format (2 cols on lg) */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-body-xs font-semibold uppercase tracking-wider text-samne-yellow">
+            <h2 className="text-body-xs font-semibold uppercase tracking-wider text-samne-yellow">
               Product & Format
-            </h3>
+            </h2>
             <ul className="space-y-2 text-body-sm">
               <li>
                 <Link href="/format" className="text-samne-muted hover:text-samne-white transition-colors">
@@ -68,9 +68,9 @@ export function Footer() {
 
           {/* Column 3: Company & Insights (2 cols on lg) */}
           <div className="lg:col-span-2 space-y-3">
-            <h3 className="text-body-xs font-semibold uppercase tracking-wider text-samne-yellow">
+            <h2 className="text-body-xs font-semibold uppercase tracking-wider text-samne-yellow">
               Company & Media
-            </h3>
+            </h2>
             <ul className="space-y-2 text-body-sm">
               <li>
                 <Link href="/about" className="text-samne-muted hover:text-samne-white transition-colors">
@@ -103,9 +103,9 @@ export function Footer() {
 
           {/* Column 4: Mumbai Corridors & B2B Contacts (3 cols on lg) */}
           <div className="lg:col-span-3 space-y-3">
-            <h3 className="text-body-xs font-semibold uppercase tracking-wider text-samne-yellow">
+            <h2 className="text-body-xs font-semibold uppercase tracking-wider text-samne-yellow">
               Mumbai Operations & B2B
-            </h3>
+            </h2>
 
             <div className="space-y-2 text-body-xs text-samne-muted">
               <div className="flex items-start gap-2">

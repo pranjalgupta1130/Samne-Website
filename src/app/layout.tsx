@@ -40,11 +40,20 @@ export const metadata: Metadata = {
     title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
     siteName: SITE_CONFIG.name,
+    images: [
+      {
+        url: '/images/stuck-in-traffic-cabin.jpg',
+        width: 867,
+        height: 611,
+        alt: 'Samne inside-cabin illuminated auto-rickshaw frame in Mumbai',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
+    images: ['/images/stuck-in-traffic-cabin.jpg'],
   },
   robots: {
     index: true,

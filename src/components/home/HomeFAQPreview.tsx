@@ -61,9 +61,21 @@ export function HomeFAQPreview() {
         })}
       </div>
 
-      <div className="text-center pt-2">
+      <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+        <Button href="/format" variant="outline" size="md">
+          Explore In-Cabin Format
+        </Button>
+        <Button href="/brands" variant="outline" size="md">
+          Compare Brand Pilot Tiers
+        </Button>
+        <Button href="/campaigns/stuck-in-traffic" variant="outline" size="md">
+          Stuck in Traffic Case Study
+        </Button>
+        <Button href="/campaigns/mk-ghare-jewellery" variant="outline" size="md">
+          M K Ghare Case Study
+        </Button>
         <Button href="/contact" variant="secondary" size="md">
-          Have a specific corridor question? Ask our team
+          Book a Pilot Campaign
         </Button>
       </div>
     </section>

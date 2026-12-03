@@ -135,19 +135,25 @@ export function CabinErgonomicsAndProof() {
       <Card variant="dark" glowing className="p-8 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <Badge variant="yellow" size="sm" dot>
-            Starter Pilots from {SITE_CONFIG.pilotHighlight.price}
+            Inside Auto Rickshaw Advertising
           </Badge>
           <h3 className="text-heading-h2 font-bold text-samne-white pt-1">
-            Ready to test Samne across 25–50 Mumbai autos?
+            Ready to test illuminated transit advertising in Mumbai?
           </h3>
           <p className="text-body-sm text-samne-muted">
-            Inspect our verified Mumbai case studies or configure your target corridors directly with our operations team.
+            Inspect our verified Mumbai case studies, compare brand pilot tiers, read geotagged OOH advertising proof notes, or book a 50 or 100 auto pilot.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
-          <Button href="/campaigns" variant="outline" size="lg">
+        <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 w-full lg:w-auto shrink-0">
+          <Button href="/campaigns" variant="outline" size="md">
             View Case Studies
+          </Button>
+          <Button href="/brands" variant="outline" size="md">
+            For Brand Buyers
+          </Button>
+          <Button href="/insights" variant="outline" size="md">
+            Read Proof Notes
           </Button>
           <Button
             href="/contact"

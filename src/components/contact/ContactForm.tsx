@@ -143,9 +143,9 @@ export function ContactForm({
             <Badge variant="yellow" size="sm" dot>
               Ref: {submitResult.referenceId}
             </Badge>
-            <h3 className="text-heading-h2 font-bold text-samne-white pt-1">
+            <h2 className="text-heading-h2 font-bold text-samne-white pt-1">
               Pilot Brief Ready for {brand}
-            </h3>
+            </h2>
             <p className="text-body-sm text-samne-muted leading-relaxed">
               {submitResult.message}
             </p>

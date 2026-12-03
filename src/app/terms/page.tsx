@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { ArrowRight, FileText } from 'lucide-react';
-import { Badge, Button, Card, SectionHeading } from '@/components/ui';
+import { Badge, Breadcrumbs, Button, Card, SectionHeading } from '@/components/ui';
 import { SITE_CONFIG } from '@/lib/constants';
 
 import { buildPageMetadata } from '@/lib/seo';
@@ -54,6 +54,12 @@ const TERMS_SECTIONS = [
 export default function TermsPage() {
   return (
     <div className="bg-samne-bg text-samne-offwhite py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-10">
+      <Breadcrumbs
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Terms & Conditions', path: '/terms' },
+        ]}
+      />
       <div className="space-y-4 border-b border-samne-border pb-8">
         <Badge variant="yellow" size="md" dot>
           B2B Campaign Terms
