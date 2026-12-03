@@ -16,23 +16,36 @@ import { CAMPAIGNS, Campaign } from '@/data/campaigns';
 import { Badge, Button, Card } from '@/components/ui';
 import { cn } from '@/lib/utils';
 
-export function CampaignsExplorer() {
-  const [expandedSlug, setExpandedSlug] = useState<string | null>(CAMPAIGNS[0]?.slug ?? null);
+interface CampaignsExplorerProps {
+  campaigns?: Campaign[];
+}
+
+export function CampaignsExplorer({ campaigns = CAMPAIGNS }: CampaignsExplorerProps) {
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(campaigns[0]?.slug ?? null);
 
   return (
     <section className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
-      <div className="space-y-8">
-        {CAMPAIGNS.map((campaign) => (
-          <CaseStudyItem
-            key={campaign.slug}
-            campaign={campaign}
-            isExpanded={expandedSlug === campaign.slug}
-            onToggle={() =>
-              setExpandedSlug((prev) => (prev === campaign.slug ? null : campaign.slug))
-            }
-          />
-        ))}
-      </div>
+      {campaigns.length === 0 ? (
+        <Card variant="dark" className="p-8 text-center space-y-2">
+          <p className="text-heading-h4 font-bold text-samne-white">No active case studies</p>
+          <p className="text-body-sm text-samne-muted">
+            Publish a campaign case study from the Samne official portal to feature it here.
+          </p>
+        </Card>
+      ) : (
+        <div className="space-y-8">
+          {campaigns.map((campaign) => (
+            <CaseStudyItem
+              key={campaign.slug}
+              campaign={campaign}
+              isExpanded={expandedSlug === campaign.slug}
+              onToggle={() =>
+                setExpandedSlug((prev) => (prev === campaign.slug ? null : campaign.slug))
+              }
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

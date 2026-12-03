@@ -18,6 +18,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Badge, Button, Card, Input, Textarea } from '@/components/ui';
+import type { Campaign, CampaignCategory } from '@/data/campaigns';
 import type { Insight, InsightCategory } from '@/data/insights';
 import type { OfficialSession } from '@/lib/auth';
 import { cn } from '@/lib/utils';
@@ -28,6 +29,9 @@ const CATEGORIES: InsightCategory[] = [
   'Hyperlocal Corridors',
   'Proof & Attribution',
 ];
+
+const CAMPAIGN_CATEGORIES: CampaignCategory[] = ['Format & QR Pilot', 'Luxury Retail'];
+const CAMPAIGN_STATUSES: Campaign['status'][] = ['Verified Brand Campaign', 'Completed Pilot'];
 
 const COVER_OPTIONS = [
   { label: 'In-Cabin Pilot (Stuck in Traffic)', value: '/images/stuck-in-traffic-cabin.jpg' },
@@ -46,6 +50,7 @@ interface DraftSection {
 interface OfficialPortalProps {
   initialSession: OfficialSession | null;
   initialPublished: Insight[];
+  initialCampaigns?: Campaign[];
 }
 
 interface PasscodeFieldProps {
@@ -128,13 +133,21 @@ function PasscodeField({
   );
 }
 
-export function OfficialPortal({ initialSession, initialPublished }: OfficialPortalProps) {
+export function OfficialPortal({
+  initialSession,
+  initialPublished,
+  initialCampaigns = [],
+}: OfficialPortalProps) {
   const router = useRouter();
   const categoryId = useId();
   const coverId = useId();
+  const csCategoryId = useId();
+  const csStatusId = useId();
+  const csCoverId = useId();
 
   const [session, setSession] = useState<OfficialSession | null>(initialSession);
   const [publishedPosts, setPublishedPosts] = useState<Insight[]>(initialPublished);
+  const [campaignsList, setCampaignsList] = useState<Campaign[]>(initialCampaigns);
 
   // Login & Forgot Password view state
   const [authView, setAuthView] = useState<'login' | 'forgot-request' | 'forgot-reset'>('login');
@@ -183,6 +196,26 @@ export function OfficialPortal({ initialSession, initialPublished }: OfficialPor
   const [deletingSlug, setDeletingSlug] = useState<string | null>(null);
   const [deleteError, setDeleteError] = useState('');
 
+  // Case Study composer & management state
+  const [csTitle, setCsTitle] = useState('');
+  const [csClient, setCsClient] = useState('');
+  const [csCategory, setCsCategory] = useState<CampaignCategory>('Format & QR Pilot');
+  const [csStatus, setCsStatus] = useState<Campaign['status']>('Verified Brand Campaign');
+  const [csCoverImage, setCsCoverImage] = useState(COVER_OPTIONS[0].value);
+  const [csLocation, setCsLocation] = useState('Mumbai Western Suburbs');
+  const [csVehicleCount, setCsVehicleCount] = useState('50 Auto-Rickshaws');
+  const [csDuration, setCsDuration] = useState('30 Days');
+  const [csSummary, setCsSummary] = useState('');
+  const [csLearningsText, setCsLearningsText] = useState('');
+  const [csMetricLabel, setCsMetricLabel] = useState('');
+  const [csMetricValue, setCsMetricValue] = useState('');
+  const [csPublishError, setCsPublishError] = useState('');
+  const [csPublishSuccess, setCsPublishSuccess] = useState<Campaign | null>(null);
+  const [isCsPublishing, setIsCsPublishing] = useState(false);
+  const [csConfirmDeleteSlug, setCsConfirmDeleteSlug] = useState<string | null>(null);
+  const [csDeletingSlug, setCsDeletingSlug] = useState<string | null>(null);
+  const [csDeleteError, setCsDeleteError] = useState('');
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
@@ -223,6 +256,14 @@ export function OfficialPortal({ initialSession, initialPublished }: OfficialPor
           exp: Date.now() + 7 * 24 * 60 * 60 * 1000,
         });
         setPassword('');
+        fetch('/api/campaigns')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((cData) => {
+            if (cData?.ok && Array.isArray(cData.campaigns)) {
+              setCampaignsList(cData.campaigns);
+            }
+          })
+          .catch(() => {});
         router.refresh();
       }
     } catch {
@@ -456,6 +497,89 @@ export function OfficialPortal({ initialSession, initialPublished }: OfficialPor
       setDeleteError('Network error while deleting post.');
     } finally {
       setDeletingSlug(null);
+    }
+  };
+
+  const handlePublishCampaign = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setCsPublishError('');
+    setCsPublishSuccess(null);
+    setIsCsPublishing(true);
+
+    try {
+      const learnings = csLearningsText
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean);
+
+      const metrics =
+        csMetricLabel.trim() && csMetricValue.trim()
+          ? [
+              {
+                label: csMetricLabel.trim(),
+                value: csMetricValue.trim(),
+                description: `Verified outcome across ${csLocation.trim() || 'Mumbai Western Suburbs'}`,
+              },
+            ]
+          : undefined;
+
+      const res = await fetch('/api/campaigns', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          title: csTitle,
+          client: csClient,
+          category: csCategory,
+          status: csStatus,
+          coverImage: csCoverImage,
+          location: csLocation,
+          vehicleCount: csVehicleCount,
+          duration: csDuration,
+          summary: csSummary,
+          learnings,
+          metrics,
+        }),
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setCsPublishError(data.message || 'Unable to publish case study.');
+      } else {
+        setCsPublishSuccess(data.campaign);
+        setCampaignsList((prev) => [data.campaign, ...prev]);
+        setCsTitle('');
+        setCsClient('');
+        setCsSummary('');
+        setCsLearningsText('');
+        setCsMetricLabel('');
+        setCsMetricValue('');
+        router.refresh();
+      }
+    } catch {
+      setCsPublishError('Network error while publishing case study.');
+    } finally {
+      setIsCsPublishing(false);
+    }
+  };
+
+  const handleDeleteCampaign = async (slug: string) => {
+    setCsDeleteError('');
+    setCsDeletingSlug(slug);
+    try {
+      const res = await fetch(`/api/campaigns/${encodeURIComponent(slug)}`, { method: 'DELETE' });
+      if (res.ok) {
+        setCampaignsList((prev) => prev.filter((item) => item.slug !== slug));
+        if (csPublishSuccess?.slug === slug) setCsPublishSuccess(null);
+        setCsConfirmDeleteSlug(null);
+        router.refresh();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setCsDeleteError(data.message || 'Unable to delete case study.');
+      }
+    } catch {
+      setCsDeleteError('Network error while deleting case study.');
+    } finally {
+      setCsDeletingSlug(null);
     }
   };
 
@@ -1081,6 +1205,256 @@ export function OfficialPortal({ initialSession, initialPublished }: OfficialPor
                           <button
                             type="button"
                             onClick={() => setConfirmDeleteSlug(post.slug)}
+                            className="min-h-[44px] px-2.5 inline-flex items-center gap-1 rounded-md text-samne-muted hover:text-samne-yellow transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-samne-yellow"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Delete</span>
+                          </button>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </Card>
+        </div>
+      </div>
+
+      {/* Case Studies Publisher & Management */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-4 border-t border-samne-border/70">
+        <div className="lg:col-span-8">
+          <Card variant="dark" className="p-6 sm:p-8 space-y-6">
+            <div className="flex items-center gap-2.5">
+              <FilePlus2 className="w-5 h-5 text-samne-yellow" aria-hidden="true" />
+              <h2 className="text-heading-h3 font-bold text-samne-white">
+                Publish New Case Study
+              </h2>
+            </div>
+
+            {csPublishSuccess && (
+              <div className="rounded-xl border border-samne-yellow/60 bg-samne-yellowLight p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-5 h-5 text-samne-yellow shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="text-body-sm font-bold text-samne-white">
+                      Published: {csPublishSuccess.title}
+                    </p>
+                    <p className="text-body-xs text-samne-muted">
+                      Now live on /campaigns and /campaigns/{csPublishSuccess.slug}
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href={`/campaigns/${csPublishSuccess.slug}`}
+                  className="min-h-[44px] inline-flex items-center gap-1.5 text-body-xs font-bold text-samne-yellow hover:underline shrink-0"
+                >
+                  <span>Open Case Study</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            )}
+
+            <form onSubmit={handlePublishCampaign} className="space-y-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
+                  label="Case Study Title"
+                  placeholder="e.g. Bandra Evening Commute Launch"
+                  value={csTitle}
+                  onChange={(e) => setCsTitle(e.target.value)}
+                  required
+                />
+                <Input
+                  label="Client / Brand"
+                  placeholder="e.g. Urban Coffee Co."
+                  value={csClient}
+                  onChange={(e) => setCsClient(e.target.value)}
+                  required
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="space-y-1.5">
+                  <label htmlFor={csCategoryId} className="block text-body-xs font-medium text-samne-offwhite">
+                    Category
+                  </label>
+                  <select
+                    id={csCategoryId}
+                    value={csCategory}
+                    onChange={(e) => setCsCategory(e.target.value as CampaignCategory)}
+                    className="w-full min-h-[44px] rounded-md bg-samne-dark border border-samne-border px-3.5 py-2.5 text-body-sm text-samne-white focus:outline-none focus:border-samne-yellow focus-visible:ring-2 focus-visible:ring-samne-yellow"
+                  >
+                    {CAMPAIGN_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor={csStatusId} className="block text-body-xs font-medium text-samne-offwhite">
+                    Status
+                  </label>
+                  <select
+                    id={csStatusId}
+                    value={csStatus}
+                    onChange={(e) => setCsStatus(e.target.value as Campaign['status'])}
+                    className="w-full min-h-[44px] rounded-md bg-samne-dark border border-samne-border px-3.5 py-2.5 text-body-sm text-samne-white focus:outline-none focus:border-samne-yellow focus-visible:ring-2 focus-visible:ring-samne-yellow"
+                  >
+                    {CAMPAIGN_STATUSES.map((st) => (
+                      <option key={st} value={st}>
+                        {st}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label htmlFor={csCoverId} className="block text-body-xs font-medium text-samne-offwhite">
+                    Cover Image
+                  </label>
+                  <select
+                    id={csCoverId}
+                    value={csCoverImage}
+                    onChange={(e) => setCsCoverImage(e.target.value)}
+                    className="w-full min-h-[44px] rounded-md bg-samne-dark border border-samne-border px-3.5 py-2.5 text-body-sm text-samne-white focus:outline-none focus:border-samne-yellow focus-visible:ring-2 focus-visible:ring-samne-yellow"
+                  >
+                    {COVER_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <Input
+                  label="Corridor / Location"
+                  placeholder="Mumbai Western Suburbs"
+                  value={csLocation}
+                  onChange={(e) => setCsLocation(e.target.value)}
+                />
+                <Input
+                  label="Fleet Size"
+                  placeholder="50 Auto-Rickshaws"
+                  value={csVehicleCount}
+                  onChange={(e) => setCsVehicleCount(e.target.value)}
+                />
+                <Input
+                  label="Duration"
+                  placeholder="30 Days"
+                  value={csDuration}
+                  onChange={(e) => setCsDuration(e.target.value)}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <Input
+                  label="Headline Metric Label (Optional)"
+                  placeholder="e.g. Verified QR Scans"
+                  value={csMetricLabel}
+                  onChange={(e) => setCsMetricLabel(e.target.value)}
+                />
+                <Input
+                  label="Headline Metric Value (Optional)"
+                  placeholder="e.g. 800+"
+                  value={csMetricValue}
+                  onChange={(e) => setCsMetricValue(e.target.value)}
+                />
+              </div>
+
+              <Textarea
+                label="Campaign Summary"
+                placeholder="Describe the inside-cabin deployment, corridor coverage, and verified commuter impact..."
+                rows={3}
+                value={csSummary}
+                onChange={(e) => setCsSummary(e.target.value)}
+                required
+              />
+
+              <Textarea
+                label="Key Learnings (one per line)"
+                placeholder="Backlit eye-level placement sustained commuter recall.&#10;Geotagged installation proof verified fleet coverage."
+                rows={3}
+                value={csLearningsText}
+                onChange={(e) => setCsLearningsText(e.target.value)}
+              />
+
+              {csPublishError && (
+                <div
+                  role="alert"
+                  className="rounded-lg border border-samne-yellow/60 bg-samne-yellowLight p-3 text-body-xs font-medium text-samne-yellow"
+                >
+                  {csPublishError}
+                </div>
+              )}
+
+              <Button type="submit" variant="primary" size="lg" disabled={isCsPublishing}>
+                {isCsPublishing ? 'Publishing...' : 'Publish to Campaigns'}
+              </Button>
+            </form>
+          </Card>
+        </div>
+
+        {/* Manage Case Studies Sidebar with 2-step Delete confirmation */}
+        <div className="lg:col-span-4 space-y-4">
+          <Card variant="dark" className="p-6 space-y-4">
+            <h2 className="text-heading-h4 font-bold text-samne-white">
+              Manage Case Studies ({campaignsList.length})
+            </h2>
+            {csDeleteError && (
+              <p role="alert" className="text-body-xs font-medium text-samne-yellow">
+                {csDeleteError}
+              </p>
+            )}
+            {campaignsList.length === 0 ? (
+              <p className="text-body-xs text-samne-muted leading-relaxed">
+                No active case studies. Publish a campaign case study using the form to display it on /campaigns.
+              </p>
+            ) : (
+              <ul className="space-y-3">
+                {campaignsList.map((campaign) => {
+                  const isConfirming = csConfirmDeleteSlug === campaign.slug;
+                  const isDeleting = csDeletingSlug === campaign.slug;
+                  return (
+                    <li
+                      key={campaign.slug}
+                      className="rounded-lg border border-samne-border bg-samne-card p-3.5 space-y-2.5"
+                    >
+                      <Link
+                        href={`/campaigns/${campaign.slug}`}
+                        className="block text-body-xs font-bold text-samne-white hover:text-samne-yellow transition-colors"
+                      >
+                        {campaign.title}
+                      </Link>
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-samne-muted">
+                        <span>
+                          {campaign.client} · {campaign.vehicleCount}
+                        </span>
+                        {isConfirming ? (
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              disabled={isDeleting}
+                              onClick={() => handleDeleteCampaign(campaign.slug)}
+                              className="min-h-[44px] px-3 rounded-md bg-samne-yellow text-samne-bg font-bold hover:bg-samne-yellowHover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-samne-yellow"
+                            >
+                              {isDeleting ? 'Deleting...' : 'Confirm Delete'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setCsConfirmDeleteSlug(null)}
+                              className="min-h-[44px] px-2.5 rounded-md border border-samne-border text-samne-offwhite hover:border-samne-yellow transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-samne-yellow"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setCsConfirmDeleteSlug(campaign.slug)}
                             className="min-h-[44px] px-2.5 inline-flex items-center gap-1 rounded-md text-samne-muted hover:text-samne-yellow transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-samne-yellow"
                           >
                             <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />

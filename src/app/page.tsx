@@ -8,7 +8,10 @@ import {
   HomeFAQPreview,
 } from '@/components/home';
 import { FAQS } from '@/data/faqs';
+import { getAllCampaigns } from '@/lib/campaigns-store';
 import { buildPageMetadata, getFaqJsonLd, serializeJsonLd } from '@/lib/seo';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata = buildPageMetadata({
   title: 'Samne | In-Auto Transit Advertising in Mumbai',
@@ -18,8 +21,9 @@ export const metadata = buildPageMetadata({
   absoluteTitle: true,
 });
 
-export default function HomePage() {
+export default async function HomePage() {
   const featuredFaqs = FAQS.slice(0, 5);
+  const campaigns = await getAllCampaigns();
 
   return (
     <div className="bg-samne-bg text-samne-offwhite">
@@ -32,7 +36,7 @@ export default function HomePage() {
       <HeroSection />
       <FormatVisualizer />
       <DwellTimeMetrics />
-      <FeaturedCampaigns />
+      <FeaturedCampaigns campaigns={campaigns.slice(0, 2)} />
       <CorridorPlannerCTA />
       <HomeFAQPreview />
     </div>

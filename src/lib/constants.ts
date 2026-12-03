@@ -4,7 +4,7 @@ export const SITE_CONFIG = {
   tagline: 'Your brand. Inside every rickshaw ride.',
   description:
     'Transforming Mumbai auto-rickshaws into high-impact, passenger-facing illuminated advertising spaces. Reach captive urban commuters across Mumbai Western Suburbs with verified dwell time and geotagged photo proof.',
-  url: 'https://www.samne.in',
+  url: 'https://samne.in',
   contactEmail: 'dillan@samne.in',
   teamEmail: 'pranjal@samne.in',
   founderEmail: 'dillan@samne.in',

@@ -6,10 +6,14 @@ import Image from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, MapPin, Clock, CheckCircle2 } from 'lucide-react';
 import { Badge, Button, Card, SectionHeading } from '@/components/ui';
-import { CAMPAIGNS } from '@/data/campaigns';
+import { CAMPAIGNS, type Campaign } from '@/data/campaigns';
 import { staggerContainer, staggerItem } from '@/lib/animations';
 
-export function FeaturedCampaigns() {
+interface FeaturedCampaignsProps {
+  campaigns?: Campaign[];
+}
+
+export function FeaturedCampaigns({ campaigns = CAMPAIGNS }: FeaturedCampaignsProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
@@ -40,7 +44,7 @@ export function FeaturedCampaigns() {
         viewport={{ once: true, margin: '-60px' }}
         className="grid grid-cols-1 lg:grid-cols-2 gap-8"
       >
-        {CAMPAIGNS.map((campaign) => (
+        {campaigns.map((campaign) => (
           <motion.div key={campaign.slug} variants={shouldReduceMotion ? undefined : staggerItem}>
             <Card variant="interactive" className="h-full flex flex-col">
               {/* Thumbnail */}

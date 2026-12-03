@@ -4,20 +4,16 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, MapPin, ShieldCheck, Users } from 'lucide-react';
 import Link from 'next/link';
-import { CAMPAIGNS } from '@/data/campaigns';
+import { getCampaignBySlug } from '@/lib/campaigns-store';
 import { INSIGHTS } from '@/data/insights';
 import { Badge, Breadcrumbs, Button, Card } from '@/components/ui';
 
 import { buildPageMetadata } from '@/lib/seo';
 
-export function generateStaticParams() {
-  return CAMPAIGNS.map((campaign) => ({
-    slug: campaign.slug,
-  }));
-}
+export const dynamic = 'force-dynamic';
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const campaign = CAMPAIGNS.find((c) => c.slug === params.slug);
+export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
+  const campaign = await getCampaignBySlug(params.slug);
   if (!campaign) {
     return { title: 'Campaign Not Found | Samne' };
   }
@@ -29,8 +25,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   });
 }
 
-export default function CampaignDetailPage({ params }: { params: { slug: string } }) {
-  const campaign = CAMPAIGNS.find((c) => c.slug === params.slug);
+export default async function CampaignDetailPage({ params }: { params: { slug: string } }) {
+  const campaign = await getCampaignBySlug(params.slug);
 
   if (!campaign) {
     notFound();
