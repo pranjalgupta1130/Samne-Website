@@ -303,6 +303,7 @@ export function ContactForm({
             type="submit"
             variant="primary"
             size="lg"
+            className="w-full sm:w-auto"
             isLoading={isSubmitting}
             iconRight={<ArrowRight className="w-4 h-4" />}
           >

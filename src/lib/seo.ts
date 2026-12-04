@@ -19,12 +19,14 @@ export function buildPageMetadata({
   path,
   absoluteTitle = false,
   image,
+  type = 'website',
 }: {
   title: string;
   description: string;
   path: string;
   absoluteTitle?: boolean;
   image?: string;
+  type?: 'website' | 'article';
 }): Metadata {
   const normalizedPath = path === '/' ? '' : path.replace(/\/$/, '');
   const canonicalUrl = `${BASE_URL}${normalizedPath}` || BASE_URL;
@@ -41,7 +43,7 @@ export function buildPageMetadata({
       canonical: path,
     },
     openGraph: {
-      type: 'website',
+      type,
       locale: 'en_IN',
       url: canonicalUrl,
       title,

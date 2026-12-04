@@ -212,7 +212,7 @@ export function Navbar() {
                         onClick={closeDrawer}
                         aria-current={active ? 'page' : undefined}
                         className={cn(
-                          'flex items-center justify-between px-4 py-3 rounded-lg text-base font-semibold transition-colors',
+                          'flex items-center justify-between min-h-[44px] px-4 py-3 rounded-lg text-base font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-samne-yellow',
                           active
                             ? 'bg-samne-yellowLight text-samne-yellow border border-samne-yellow/30'
                             : 'text-samne-offwhite hover:bg-samne-card hover:text-samne-yellow'
@@ -243,13 +243,13 @@ export function Navbar() {
                   <div className="pt-2 border-t border-samne-border/60 flex flex-col gap-1.5 font-medium">
                     <a
                       href={`mailto:${SITE_CONFIG.contactEmail}`}
-                      className="text-samne-offwhite hover:text-samne-yellow transition-colors truncate"
+                      className="text-samne-offwhite hover:text-samne-yellow transition-colors truncate inline-flex items-center min-h-[44px]"
                     >
                       {SITE_CONFIG.contactEmail}
                     </a>
                     <a
                       href={`mailto:${SITE_CONFIG.teamEmail}`}
-                      className="text-samne-offwhite hover:text-samne-yellow transition-colors truncate"
+                      className="text-samne-offwhite hover:text-samne-yellow transition-colors truncate inline-flex items-center min-h-[44px]"
                     >
                       {SITE_CONFIG.teamEmail}
                     </a>

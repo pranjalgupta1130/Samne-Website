@@ -1,9 +1,17 @@
 'use client';
 
 import React from 'react';
+import { usePathname } from 'next/navigation';
 import { SITE_CONFIG } from '@/lib/constants';
 
 export function FloatingWhatsAppButton() {
+  const pathname = usePathname();
+
+  // Keep /login portal controls completely unobstructed on mobile viewports
+  if (pathname === '/login') {
+    return null;
+  }
+
   return (
     <a
       href={SITE_CONFIG.whatsappUrl}

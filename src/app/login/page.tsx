@@ -8,7 +8,7 @@ import { OfficialPortal } from '@/components/login/OfficialPortal';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Official Login & Blog Publisher | Samne',
+  title: { absolute: 'Official Login & Blog Publisher | Samne' },
   description:
     'Authorized portal for Samne officials to publish field notes, insights, and case studies.',
   robots: {

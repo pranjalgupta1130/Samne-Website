@@ -40,6 +40,7 @@ export function InsightsExplorer({ articles = INSIGHTS }: { articles?: Insight[]
 
   return (
     <section className="py-12 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-12">
+      <h2 className="sr-only">Published Field Notes &amp; Insights</h2>
       {/* Filter & Search Bar */}
       <Card variant="dark" className="p-5 sm:p-6 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">

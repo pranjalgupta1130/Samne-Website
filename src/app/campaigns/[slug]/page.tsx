@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     description: campaign.summary.slice(0, 155),
     path: `/campaigns/${campaign.slug}`,
     absoluteTitle: true,
+    image: campaign.heroImage,
   });
 }
 

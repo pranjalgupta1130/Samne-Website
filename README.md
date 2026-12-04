@@ -34,8 +34,8 @@ Official web application for **Samne** (`samne.in`), an in-cabin illuminated aut
 
 ### Official Team Portal & API Modules
 
-- **`/login` (`OfficialPortal.tsx`):** Hidden from search indexing (`noindex, nofollow`) and discreetly linked in the footer. Enforces `@samne.in` domain-first gating, per-account salted `scrypt` credentials (`src/lib/official-accounts.ts`), signed `HttpOnly` session cookies invalidated on passcode rotation (`src/lib/auth.ts`), Change Passcode, 6-digit Forgot/Reset Passcode, an Insights composer with two-step Delete confirmation, and a Case Studies publisher with two-step Delete confirmation. See [docs/SEO_PUBLISHING_PLAYBOOK.md](docs/SEO_PUBLISHING_PLAYBOOK.md) for the weekly `/insights` cadence and article template.
-- **API Endpoints:** `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/change-password`, `POST /api/auth/forgot-password`, `POST /api/auth/reset-password`, `GET`/`POST /api/insights`, `DELETE /api/insights/[slug]`, `GET`/`POST /api/campaigns`, `DELETE /api/campaigns/[slug]`, and `POST /api/contact` with sliding-window IP rate limiting (`src/lib/rate-limit.ts`).
+- **`/login` (`OfficialPortal.tsx`):** Hidden from search indexing (`noindex, nofollow`) and discreetly linked in the footer. Enforces `@samne.in` domain-first gating, per-account salted `scrypt` credentials (`src/lib/official-accounts.ts`), signed `HttpOnly` session cookies invalidated on passcode rotation (`src/lib/auth.ts`), Change Passcode, 6-digit Forgot/Reset Passcode, and an Insights composer with two-step Delete confirmation. See [docs/SEO_PUBLISHING_PLAYBOOK.md](docs/SEO_PUBLISHING_PLAYBOOK.md) for the weekly `/insights` cadence and article template.
+- **API Endpoints:** `POST /api/auth/login`, `POST /api/auth/logout`, `POST /api/auth/change-password`, `POST /api/auth/forgot-password`, `POST /api/auth/reset-password`, `GET`/`POST /api/insights`, `DELETE /api/insights/[slug]`, and `POST /api/contact` with sliding-window IP rate limiting (`src/lib/rate-limit.ts`).
 - **SEO & Security:** Dynamic `src/app/sitemap.ts`, `src/app/robots.ts` (disallowing `/login` and `/api/`), canonical/Open Graph helpers in `src/lib/seo.ts`, and HTTP security headers in `next.config.mjs`.
 - **Transactional Email (`src/lib/mailer.ts`):** Uses Resend when configured to send official recovery codes and `/contact` enquiry notifications, with clean local-development terminal fallbacks when no API key is set.
 
@@ -58,9 +58,9 @@ Official web application for **Samne** (`samne.in`), an in-cabin illuminated aut
 
 ---
 
-## Sanity CMS Schemas (Reference Only)
+## Sanity CMS Schemas
 
-Schema definitions are located in `src/sanity/schemas/index.ts` and export `schemaTypes`. They are currently reference schemas not wired to a live Sanity client (`@sanity/client` / `next-sanity` are not installed); live `/insights` and `/campaigns` publishing and deletion run via `src/lib/storage.ts` (`src/lib/insights-store.ts` and `src/lib/campaigns-store.ts`):
+Schema definitions are located in `src/sanity/schemas/index.ts` and export `schemaTypes`:
 
 - **`campaign`:** Case study metadata, corridor/format tags, verified metrics, learnings, and media assets.
 - **`insight`:** Editorial articles, categories, excerpts, key takeaways, structured sections, and author metadata.

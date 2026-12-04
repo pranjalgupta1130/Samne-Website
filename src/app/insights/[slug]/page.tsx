@@ -27,6 +27,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     description: article.excerpt.slice(0, 155),
     path: `/insights/${article.slug}`,
     absoluteTitle: true,
+    image: article.coverImage,
+    type: 'article',
   });
 }
 

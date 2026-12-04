@@ -106,8 +106,43 @@ export function FormatArchitecture() {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse min-w-[600px]">
+        {/* Mobile Stacked Comparison Cards (below md) */}
+        <div className="md:hidden space-y-4">
+          {INTERIOR_VS_EXTERIOR.map((row) => (
+            <div
+              key={row.aspect}
+              className="rounded-xl border border-samne-border bg-samne-bg/70 p-4 space-y-3"
+            >
+              <p className="text-body-xs font-bold uppercase tracking-wider text-samne-yellow">
+                {row.aspect}
+              </p>
+              <div className="space-y-2 text-body-sm">
+                <div className="flex items-start gap-2 text-samne-offwhite">
+                  <Check className="w-4 h-4 text-samne-yellow shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-samne-muted">
+                      Samne In-Cabin Frame
+                    </span>
+                    <span>{row.samne}</span>
+                  </div>
+                </div>
+                <div className="flex items-start gap-2 text-samne-muted pt-2 border-t border-samne-border/50">
+                  <X className="w-4 h-4 text-samne-muted shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-samne-muted/80">
+                      Exterior Hood / Rear Sticker
+                    </span>
+                    <span>{row.exterior}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Table (md and up) */}
+        <div className="hidden md:block overflow-x-auto">
+          <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-samne-border text-body-xs uppercase tracking-wider text-samne-muted">
                 <th className="py-3 pr-4 font-semibold">Dimension</th>

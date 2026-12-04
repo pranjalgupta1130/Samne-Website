@@ -27,7 +27,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                   <ChevronRight className="w-3.5 h-3.5 text-samne-muted/70 shrink-0" aria-hidden="true" />
                 )}
                 {isLast ? (
-                  <span aria-current="page" className="text-samne-offwhite font-semibold truncate max-w-[240px] sm:max-w-md">
+                  <span aria-current="page" className="text-samne-offwhite font-semibold truncate min-w-0 max-w-full sm:max-w-md">
                     {item.name}
                   </span>
                 ) : (
