@@ -85,6 +85,16 @@ export default async function CampaignDetailPage({ params }: { params: { slug: s
         </div>
       </div>
 
+      {/* Direct Campaign Summary */}
+      <Card variant="dark" className="p-5 sm:p-6 border-samne-border/80 bg-samne-dark/70 space-y-1.5">
+        <h2 className="text-body-xs font-bold uppercase tracking-wider text-samne-yellow">
+          Campaign Summary
+        </h2>
+        <p className="text-body-sm text-samne-offwhite leading-relaxed">
+          {campaign.client} deployed {campaign.vehicleCount} across {campaign.location} for {campaign.duration} using Samne inside-cabin illuminated frames (not exterior wraps). {campaign.summary}
+        </p>
+      </Card>
+
       {/* Hero Visual */}
       <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-samne-border bg-samne-bg">
         <Image

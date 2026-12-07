@@ -146,7 +146,12 @@ export function CorridorPackages() {
             </h3>
             <p className="text-body-xs text-samne-muted flex flex-wrap items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-samne-yellow shrink-0" aria-hidden="true" />
-              <span>Coverage: {CORRIDOR_COVERAGE_LABEL}</span>
+              <span>
+                Coverage: {CORRIDOR_COVERAGE_LABEL} (Bandra, Khar, Santacruz, and Andheri)
+              </span>
+            </p>
+            <p className="text-body-xs text-samne-muted max-w-2xl leading-relaxed">
+              Standard 50 and 100 auto pilots include inside-cabin illuminated frames (not exterior wraps), live tracking, geotagged installation proof, and QR scan tracking. Larger fleets, custom routes, and multi-creative rollouts are scoped via brief discussion.
             </p>
           </div>
 

@@ -7,7 +7,7 @@ import {
   CabinErgonomicsAndProof,
 } from '@/components/format';
 
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, getServiceJsonLd, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
   title: 'In-Auto Illuminated Advertising Format | Samne',
@@ -20,6 +20,12 @@ export const metadata = buildPageMetadata({
 export default function FormatPage() {
   return (
     <div className="bg-samne-bg text-samne-offwhite">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(getServiceJsonLd()),
+        }}
+      />
       <FormatHero />
       <FormatArchitecture />
       <DayNightVisibilitySection />

@@ -36,7 +36,7 @@ export function CampaignsHero() {
             variants={shouldReduceMotion ? undefined : staggerItem}
             className="max-w-2xl text-body-lg text-samne-muted leading-relaxed"
           >
-            Every case study below documents actual in-cabin auto-rickshaw pilots, detailing route execution, QR mechanics, and observed learnings without inflated proxy impressions.
+            Every case study below documents inside-cabin illuminated auto-rickshaw pilots (not exterior wraps) across Bandra, Khar, Santacruz, and Andheri, detailing route execution, live tracking, geotagged installation proof, and QR scan engagement.
           </motion.p>
 
           <motion.div

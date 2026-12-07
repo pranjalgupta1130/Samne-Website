@@ -7,7 +7,7 @@ import {
   VerificationAndMediaKit,
 } from '@/components/brands';
 
-import { buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, getServiceJsonLd, serializeJsonLd } from '@/lib/seo';
 
 export const metadata = buildPageMetadata({
   title: 'In-Auto Transit Advertising for Brands | Samne',
@@ -20,6 +20,12 @@ export const metadata = buildPageMetadata({
 export default function BrandsPage() {
   return (
     <div className="bg-samne-bg text-samne-offwhite">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(getServiceJsonLd()),
+        }}
+      />
       <BrandsHero />
       <MediaComparisonMatrix />
       <CorridorPackages />

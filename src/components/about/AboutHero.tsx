@@ -45,7 +45,7 @@ export function AboutHero() {
             variants={shouldReduceMotion ? undefined : staggerItem}
             className="max-w-2xl text-body-lg text-samne-muted leading-relaxed"
           >
-            Samne is a bootstrapped transit media startup turning everyday Mumbai auto-rickshaw rides into a transparent, inside-cabin brand medium. Instead of selling vague roadside impression estimates, we run focused 50 and 100 auto pilots backed by geotagged installation proof and direct QR scan data.
+            Samne is a Mumbai transit media company focused on inside-cabin illuminated auto-rickshaw advertising (not exterior transit wraps) across Bandra, Khar, Santacruz, and Andheri. Instead of selling vague roadside impression estimates, we run 50 and 100 auto pilots backed by live tracking, geotagged installation proof, and QR scan engagement.
           </motion.p>
 
           <motion.div

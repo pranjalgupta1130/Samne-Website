@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { SITE_CONFIG } from '@/lib/constants';
-import { getOrganizationJsonLd, serializeJsonLd } from '@/lib/seo';
+import { getOrganizationJsonLd, getWebsiteJsonLd, serializeJsonLd } from '@/lib/seo';
 import { Navbar, Footer, FloatingWhatsAppButton } from '@/components/layout';
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -91,11 +91,17 @@ export default function RootLayout({
         {/* Floating WhatsApp Quick Inquiry */}
         <FloatingWhatsAppButton />
 
-        {/* Structured Data: Organization */}
+        {/* Structured Data: Organization & WebSite */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: serializeJsonLd(getOrganizationJsonLd()),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(getWebsiteJsonLd()),
           }}
         />
       </body>

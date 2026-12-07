@@ -40,7 +40,7 @@ export function buildPageMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: {
-      canonical: path,
+      canonical: canonicalUrl,
     },
     openGraph: {
       type,
@@ -74,6 +74,8 @@ export function getOrganizationJsonLd() {
     name: SITE_CONFIG.name,
     legalName: SITE_CONFIG.legalName,
     url: BASE_URL,
+    logo: `${BASE_URL}/icon.svg`,
+    image: DEFAULT_OG_IMAGE,
     description: SITE_CONFIG.description,
     email: SITE_CONFIG.contactEmail,
     telephone: '+91-75066-98348',
@@ -87,7 +89,20 @@ export function getOrganizationJsonLd() {
       addressRegion: 'Maharashtra',
       addressCountry: 'IN',
     },
-    areaServed: 'Mumbai Western Suburbs (Bandra, Khar, Santacruz, Andheri), Mumbai, Maharashtra, India',
+    areaServed: [
+      { '@type': 'Place', name: 'Bandra, Mumbai' },
+      { '@type': 'Place', name: 'Khar, Mumbai' },
+      { '@type': 'Place', name: 'Santacruz, Mumbai' },
+      { '@type': 'Place', name: 'Andheri, Mumbai' },
+      { '@type': 'Place', name: 'Mumbai Western Suburbs' },
+    ],
+    knowsAbout: [
+      'Inside-cabin auto-rickshaw advertising',
+      'Illuminated passenger-facing transit displays',
+      'Hyperlocal Mumbai Western Suburbs advertising',
+      'Geotagged campaign installation proof',
+      'QR scan transit attribution',
+    ],
     contactPoint: {
       '@type': 'ContactPoint',
       email: SITE_CONFIG.contactEmail,
@@ -104,13 +119,52 @@ export function getOrganizationJsonLd() {
   };
 }
 
+export function getWebsiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_CONFIG.name,
+    url: BASE_URL,
+    description: SITE_CONFIG.description,
+    inLanguage: 'en-IN',
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+  };
+}
+
+export function getServiceJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Inside-Cabin Illuminated Auto-Rickshaw Advertising in Mumbai',
+    serviceType: 'In-Cabin Transit Advertising',
+    description:
+      'Eye-level, illuminated inside-cabin passenger advertisement frames installed inside auto-rickshaws across Bandra, Khar, Santacruz, and Andheri (Mumbai Western Suburbs) with geotagged photo proof, live tracking, and QR scan telemetry. Does not use exterior transit wraps.',
+    provider: {
+      '@type': 'Organization',
+      name: SITE_CONFIG.name,
+      url: BASE_URL,
+    },
+    areaServed: ['Bandra', 'Khar', 'Santacruz', 'Andheri', 'Mumbai Western Suburbs'],
+    offers: {
+      '@type': 'Offer',
+      availability: 'https://schema.org/InStock',
+      url: `${BASE_URL}/brands`,
+      description: '50-auto Starter Pilot, 100-auto High-Density Cluster, and custom Mumbai fleets.',
+    },
+  };
+}
+
 export function getArticleJsonLd(article: Insight) {
   const imageUrl = article.coverImage.startsWith('http')
     ? article.coverImage
     : `${BASE_URL}${article.coverImage}`;
   const parsedDate = Date.parse(article.publishedAt);
   const datePublished = Number.isNaN(parsedDate)
-    ? new Date().toISOString().split('T')[0]
+    ? '2026-12-01'
     : new Date(parsedDate).toISOString().split('T')[0];
 
   return {
@@ -120,14 +174,24 @@ export function getArticleJsonLd(article: Insight) {
     description: article.excerpt,
     image: [imageUrl],
     datePublished,
+    dateModified: datePublished,
     author: {
       '@type': 'Person',
       name: article.author.name,
+      jobTitle: article.author.role,
+      worksFor: {
+        '@type': 'Organization',
+        name: SITE_CONFIG.name,
+      },
     },
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.name,
       url: BASE_URL,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${BASE_URL}/icon.svg`,
+      },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',

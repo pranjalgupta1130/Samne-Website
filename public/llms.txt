@@ -1,0 +1,25 @@
+# Samne (samne.in)
+
+> "Your brand. Inside every rickshaw ride."
+
+Samne is a Mumbai inside-cabin auto-rickshaw advertising network founded by Dillan Kacheria. Samne installs illuminated, passenger-facing advertisement frames inside auto-rickshaws at eye level across Mumbai's Western Suburbs (Bandra, Khar, Santacruz, and Andheri). Samne does **not** sell exterior transit wraps, hood banners, or rear stickers.
+
+## Core Format & Accountability
+- **Placement:** Eye-level backlit frame mounted inside the auto-rickshaw cabin behind the driver partition.
+- **Dwell Time:** 18 to 24 minutes of captive passenger attention per ride.
+- **Accountability:** Geotagged installation photo proof, live campaign tracking, and UTM-tracked QR scan engagement.
+- **Pilot Fleets:** 50-auto Starter Pilot, 100-auto High-Density Cluster, and custom Mumbai fleets.
+
+## Canonical Pages
+- Homepage: https://samne.in/
+- In-Auto Format: https://samne.in/format
+- Case Studies & Campaigns: https://samne.in/campaigns
+- For Brands & Pilot Packages: https://samne.in/brands
+- About Samne: https://samne.in/about
+- Transit Media Insights: https://samne.in/insights
+- Contact & Campaign Planner: https://samne.in/contact
+
+## Contact
+- Website: https://samne.in
+- Email: dillan@samne.in
+- Phone / WhatsApp: +91 75066 98348

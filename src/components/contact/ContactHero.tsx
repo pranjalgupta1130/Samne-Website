@@ -36,7 +36,7 @@ export function ContactHero() {
             variants={shouldReduceMotion ? undefined : staggerItem}
             className="max-w-2xl text-body-lg text-samne-muted leading-relaxed"
           >
-            Configure your Mumbai Western Suburbs fleet tier and duration below, or reach Dillan Kacheria (Founder, Samne) directly on WhatsApp, phone, or email.
+            Samne provides inside-cabin illuminated auto-rickshaw advertising (not exterior transit wraps) across Bandra, Khar, Santacruz, and Andheri in Mumbai&apos;s Western Suburbs. Standard 50 and 100 auto pilots include frame installation, illumination, live tracking, geotagged proof, and QR scan tracking; custom fleet sizes or multi-month schedules are scoped directly with Dillan Kacheria (Founder, Samne).
           </motion.p>
 
           <motion.div

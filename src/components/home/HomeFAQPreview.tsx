@@ -51,11 +51,15 @@ export function HomeFAQPreview() {
                 />
               </button>
 
-              {isOpen && (
-                <div className="px-5 pb-5 pt-1 text-body-sm text-samne-muted leading-relaxed border-t border-samne-border/40">
-                  {faq.answer}
-                </div>
-              )}
+              <div
+                aria-hidden={!isOpen}
+                className={cn(
+                  'px-5 pb-5 pt-1 text-body-sm text-samne-muted leading-relaxed border-t border-samne-border/40',
+                  !isOpen && 'hidden'
+                )}
+              >
+                {faq.answer}
+              </div>
             </div>
           );
         })}

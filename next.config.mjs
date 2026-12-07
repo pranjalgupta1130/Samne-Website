@@ -36,14 +36,22 @@ const nextConfig = {
           { key: 'Content-Security-Policy', value: ContentSecurityPolicy },
         ],
       },
+      {
+        source: '/login',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
+        source: '/api/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
     ];
   },
-  async rewrites() {
+  async redirects() {
     return [
-      // Safe aliases connecting historical sitemap paths to concise Phase 3 paths
-      { source: '/the-format', destination: '/format' },
-      { source: '/for-brands', destination: '/brands' },
-      { source: '/about-us', destination: '/about' },
+      // Permanent redirects connecting legacy paths to canonical Phase 3 routes
+      { source: '/the-format', destination: '/format', permanent: true },
+      { source: '/for-brands', destination: '/brands', permanent: true },
+      { source: '/about-us', destination: '/about', permanent: true },
     ];
   },
 };
