@@ -174,9 +174,14 @@ function CaseStudyItem({ campaign, isExpanded, onToggle }: CaseStudyItemProps) {
         </div>
       </div>
 
-      {/* Expandable Structured Breakdown */}
-      {isExpanded && (
-        <div className="border-t border-samne-border bg-samne-dark/70 p-6 sm:p-8 space-y-6">
+      {/* Expandable Structured Breakdown (kept in SSR DOM for search & AI extraction) */}
+      <div
+        aria-hidden={!isExpanded}
+        className={cn(
+          'border-t border-samne-border bg-samne-dark/70 p-6 sm:p-8 space-y-6',
+          !isExpanded && 'hidden'
+        )}
+      >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
               <h3 className="text-body-xs font-semibold uppercase tracking-wider text-samne-yellow">
@@ -218,8 +223,7 @@ function CaseStudyItem({ campaign, isExpanded, onToggle }: CaseStudyItemProps) {
               ))}
             </ul>
           </div>
-        </div>
-      )}
+      </div>
     </Card>
   );
 }

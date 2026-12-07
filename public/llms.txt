@@ -4,20 +4,30 @@
 
 Samne is a Mumbai inside-cabin auto-rickshaw advertising network founded by Dillan Kacheria. Samne installs illuminated, passenger-facing advertisement frames inside auto-rickshaws at eye level across Mumbai's Western Suburbs (Bandra, Khar, Santacruz, and Andheri). Samne does **not** sell exterior transit wraps, hood banners, or rear stickers.
 
-## Core Format & Accountability
-- **Placement:** Eye-level backlit frame mounted inside the auto-rickshaw cabin behind the driver partition.
+## What Is Included vs. Excluded
+- **Included:** Eye-level backlit frame mounted inside the auto-rickshaw cabin behind the driver partition, illumination for day and night visibility, live campaign tracking, geotagged installation photo proof, and UTM-tracked QR scan engagement.
+- **Excluded:** Exterior auto-rickshaw wraps, hood banners, and rear stickers.
 - **Dwell Time:** 18 to 24 minutes of captive passenger attention per ride.
-- **Accountability:** Geotagged installation photo proof, live campaign tracking, and UTM-tracked QR scan engagement.
-- **Pilot Fleets:** 50-auto Starter Pilot, 100-auto High-Density Cluster, and custom Mumbai fleets.
+- **Pilot Fleets:** 50-auto Starter Pilot, 100-auto High-Density Cluster, and custom Mumbai rollouts.
+
+## Rollout & Verification Process
+1. Corridor and fleet scoping across Bandra, Khar, Santacruz, and Andheri.
+2. Creative print preparation and backlit inside-cabin installation.
+3. Geotagged installation photo proof for deployed vehicles.
+4. Ongoing live tracking and QR scan engagement reporting.
 
 ## Canonical Pages
 - Homepage: https://samne.in/
 - In-Auto Format: https://samne.in/format
 - Case Studies & Campaigns: https://samne.in/campaigns
+- Stuck in Traffic Case Study: https://samne.in/campaigns/stuck-in-traffic
+- M K Ghare Jewellers Case Study: https://samne.in/campaigns/mk-ghare-jewellery
 - For Brands & Pilot Packages: https://samne.in/brands
 - About Samne: https://samne.in/about
 - Transit Media Insights: https://samne.in/insights
 - Contact & Campaign Planner: https://samne.in/contact
+- Privacy Policy: https://samne.in/privacy
+- Terms & Conditions: https://samne.in/terms
 
 ## Contact
 - Website: https://samne.in
